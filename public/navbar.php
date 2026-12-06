@@ -1,3 +1,4 @@
+<!-- TODO: do something different with "Login" entry when user is already logged in -->
 <header class="bg-primary">
   <nav id="nav" class="container">
     <ul><li><h1>Campus Marketplace</h1></li></ul>
