@@ -49,4 +49,17 @@ function escapeHtml(s) {
   }[c]));
 }
 
-document.addEventListener('DOMContentLoaded', loadProducts);
+document.addEventListener('DOMContentLoaded', () => {
+  loadProducts();
+
+  // mucss highlight current page in navbar
+  const navbarMenu = document.getElementById("navbar-menu");
+  if (navbarMenu !== null) {
+    const pathname = new URL(window.location.href).pathname;
+    for (const elem of navbarMenu.children) {
+      if (pathname.endsWith(elem.innerText.toLowerCase() + "/")) {
+        elem.classList.add("active");
+      }
+    }
+  }
+});

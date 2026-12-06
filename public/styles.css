@@ -1,0 +1,5 @@
+@media (min-width: 639px) {
+  nav > .navbar-menu > li > a:hover {
+    color: var(--mu-primary-hover);
+  }
+}

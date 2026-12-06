@@ -8,5 +8,6 @@ $pageTitle = $pageTitle ?? "Campus Marketplace";
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?=$pageTitle?></title>
   <link rel="stylesheet" href="https://unpkg.com/@digicreon/mucss/dist/mu.purple.css">
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
