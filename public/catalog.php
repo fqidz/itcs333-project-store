@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@digicreon/mucss/dist/mu.purple.css">
 </head>
 <body>
-  <header>
+  <header class="bg-primary">
     <nav id="nav" class="container">
         <ul><li><h1>Campus Marketplace</h1></li></ul>
         <input type="checkbox" id="my-nav" class="navbar-toggle" hidden>
@@ -23,8 +23,19 @@
   <main>
     <div id="error-banner" class="error-banner" role="alert"></div>
     <section id="app">
-      <h2>Products</h2>
-      <div id="product-list" class="products"></div>
+      <div class="container">
+        <h2>Products</h2>
+        <div id="product-list" class="products container" style="display: grid;">
+          <article>
+            <header>Product 1</header>
+            <p>BD 1</p>
+          </article>
+          <article>
+            <header>Product 2</header>
+            <p>BD 1</p>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
   <script src="app.js"></script>
