@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Marketplace</title>
-  <link rel="stylesheet" href="https://unpkg.com/@digicreon/mucss/dist/mu.purple.css">
-</head>
-<body>
+<?php
+$pageTitle = "Catalog | Campus Marketplace";
+require __DIR__ . "/../header.php";
+?>
   <header class="bg-primary">
     <nav id="nav" class="container">
         <ul><li><h1>Campus Marketplace</h1></li></ul>
@@ -39,5 +34,4 @@
     </section>
   </main>
   <script src="app.js"></script>
-</body>
-</html>
+<?php require __DIR__ . "/../footer.php"; ?>
