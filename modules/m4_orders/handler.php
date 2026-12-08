@@ -54,9 +54,10 @@ switch (http_method()) {
         $pdo->beginTransaction();
 
         $currentOrderId = intval($pdo->query("SELECT MAX(id) + 1 as curr_id FROM orders;")->fetch()["curr_id"]);
+        $createdAt = gmdate('Y-m-d\TH:i:s\Z');
         $stmt = $pdo->prepare("INSERT INTO orders (id, user_id, total, created_at) VALUES
             (?, ?, ?, ?);");
-        $stmt->execute([$currentOrderId, $user_id, $total, gmdate('Y-m-d\TH:i:s\Z')]);
+        $stmt->execute([$currentOrderId, $user_id, $total, $createdAt]);
 
         $decrementStmt = $pdo->prepare("UPDATE products SET stock = stock - ? WHERE id = ?;");
         $orderItemStmt = $pdo->prepare("INSERT INTO order_items (id, order_id, product_id, qty, unit_price) VALUES
@@ -72,19 +73,19 @@ switch (http_method()) {
         $stmt = $pdo->prepare("DELETE FROM cart_items WHERE user_id = ?;");
         $stmt->execute([$user_id]);
 
-        $stmt = $pdo->prepare("SELECT id, user_id, total, created_at FROM orders WHERE id = ?;");
-        $stmt->execute([$currentOrderId]);
-        $result = $stmt->fetch();
-
         unset($cart_items["stock"]);
-        $result["items"] = $cart_items;
-        send_json(200, $result);
-
-        $pdo->rollBack();
-        break;
+        $order = [
+            "id" => $currentOrderId,
+            "user_id" => $user_id,
+            "total" => $total,
+            "created_at" => $createdAt,
+            "items" => $cart_items
+        ];
         $pdo->commit();
 
+        send_json(201, $order);
         break;
+
     case "GET":
         $id = param_id(ltrim($rest, "/"));
         if ($id !== "") {
