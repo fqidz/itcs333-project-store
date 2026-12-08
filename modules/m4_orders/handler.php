@@ -27,7 +27,64 @@ $pdo = db();
 $user_id = 1;
 
 switch (http_method()) {
-    // case "POST":
+    case "POST":
+        $stmt = $pdo->prepare("
+            SELECT cart_items.product_id, cart_items.qty, products.price as unit_price, products.stock
+                FROM cart_items
+                JOIN products ON cart_items.product_id = products.id
+                WHERE cart_items.user_id = ?;"
+        );
+        $stmt->execute([$user_id]);
+        $cart_items = $stmt->fetchAll();
+        if (empty($cart_items)) {
+            send_error(400, 'CART_EMPTY');
+            break;
+        }
+
+
+        $total = 0.0;
+        foreach ($cart_items as $item) {
+            if ($item["qty"] > $item["stock"]) {
+                send_error(409, "INSUFFICIENT_STOCK", [ "product_id" => $item["product_id"] ]);
+                break;
+            }
+            $total += $item["qty"] * $item["unit_price"];
+        }
+
+        $pdo->beginTransaction();
+
+        $currentOrderId = intval($pdo->query("SELECT MAX(id) + 1 as curr_id FROM orders;")->fetch()["curr_id"]);
+        $stmt = $pdo->prepare("INSERT INTO orders (id, user_id, total, created_at) VALUES
+            (?, ?, ?, ?);");
+        $stmt->execute([$currentOrderId, $user_id, $total, gmdate('Y-m-d\TH:i:s\Z')]);
+
+        $decrementStmt = $pdo->prepare("UPDATE products SET stock = stock - ? WHERE id = ?;");
+        $orderItemStmt = $pdo->prepare("INSERT INTO order_items (id, order_id, product_id, qty, unit_price) VALUES
+            ((SELECT MAX(id) + 1 FROM order_items), ?, ?, ?, ?);");
+        foreach ($cart_items as $item) {
+            $product_id = $item["product_id"];
+            $qty = $item["qty"];
+            $unit_price = $item["unit_price"];
+
+            $decrementStmt->execute([$qty, $product_id]);
+            $orderItemStmt->execute([$currentOrderId, $product_id, $qty, $unit_price]);
+        }
+        $stmt = $pdo->prepare("DELETE FROM cart_items WHERE user_id = ?;");
+        $stmt->execute([$user_id]);
+
+        $stmt = $pdo->prepare("SELECT id, user_id, total, created_at FROM orders WHERE id = ?;");
+        $stmt->execute([$currentOrderId]);
+        $result = $stmt->fetch();
+
+        unset($cart_items["stock"]);
+        $result["items"] = $cart_items;
+        send_json(200, $result);
+
+        $pdo->rollBack();
+        break;
+        $pdo->commit();
+
+        break;
     case "GET":
         $id = param_id(ltrim($rest, "/"));
         if ($id !== "") {

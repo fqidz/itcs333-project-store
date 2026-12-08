@@ -25,3 +25,7 @@ INSERT INTO admin_log (id, admin_id, action, created_at) VALUES
 INSERT INTO orders (id, user_id, total, created_at) VALUES
   (1, 1, 3.2, "test"),
   (2, 1, 1.2, "test2");
+
+INSERT INTO cart_items (id, user_id, product_id, qty) VALUES
+  (1, 1, 3, 3),
+  (2, 1, 4, 5);
