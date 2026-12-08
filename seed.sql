@@ -20,3 +20,8 @@ INSERT INTO users (id, username, password_hash, is_admin) VALUES
 
 INSERT INTO admin_log (id, admin_id, action, created_at) VALUES
   (1, 1, 'seed', '2026-01-01T00:00:00Z');
+
+-- FIXME: remove
+INSERT INTO orders (id, user_id, total, created_at) VALUES
+  (1, 1, 3.2, "test"),
+  (2, 1, 1.2, "test2");
