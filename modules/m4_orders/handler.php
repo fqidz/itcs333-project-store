@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 
 /**
  * ITCS333 Project starter — m4_orders handler (module under construction).
@@ -8,17 +11,13 @@ declare(strict_types=1);
  * Use db() from src/db.php and the helpers in src/http.php.
  */
 
-require __DIR__ . "/../../src/db.php"
-require __DIR__ . "/../../src/http.php"
+# require __DIR__ . "/../../src/db.php";
+# require __DIR__ . "/../../src/http.php";
 
-session_start();
+# session_start();
 
 $rest = $GLOBALS['__route']['rest'] ?? '';
 $pdo = db();
-
-// TODO: implement your module's endpoints here (see contracts/).
-
-// send_error(501, 'NOT_IMPLEMENTED', ['module' => 'm4_orders', 'rest' => $rest]);
 
 $user_id = isset($_SESSION["user_id"]) ? $_SESSION["user_id"] : "";
 if ($user_id === "") {
