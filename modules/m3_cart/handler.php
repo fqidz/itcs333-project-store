@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * ITCS333 Project starter — m3_cart handler (module under construction).
+ * --ITCS333 Project starter — m3_cart handler (module under construction).
  * Implement the endpoints in contracts/ for your module.
  * The routing context is in $GLOBALS['__route'] ('area', 'rest', 'uri').
  * Use db() from src/db.php and the helpers in src/http.php.
