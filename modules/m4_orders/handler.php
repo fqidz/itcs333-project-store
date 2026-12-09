@@ -19,12 +19,11 @@ error_reporting(E_ALL);
 $rest = $GLOBALS['__route']['rest'] ?? '';
 $pdo = db();
 
-# FIXME: when auth module is done
-# $user_id = isset($_SESSION["user_id"]) ? $_SESSION["user_id"] : "";
-# if ($user_id === "") {
-#     send_error(401, 'AUTH_REQUIRED');
-# }
-$user_id = 1;
+$user_id = isset($_SESSION["user_id"]) ? $_SESSION["user_id"] : "";
+if ($user_id === "") {
+    send_error(401, 'AUTH_REQUIRED');
+}
+#$user_id = 1;
 
 switch (http_method()) {
     case "POST":
@@ -88,25 +87,43 @@ switch (http_method()) {
 
     case "GET":
         $id = param_id(ltrim($rest, "/"));
-        if ($id !== "") {
+        if (!empty($id)) {
             $stmt = $pdo->prepare("SELECT is_admin FROM users WHERE id = ?;");
             $stmt->execute([$user_id]);
             $result = $stmt->fetch();
 
-            if ($result["is_admin"] !== 1) {
-                send_error(403, 'FORBIDDEN');
-                break;
-            }
-            $stmt = $pdo->prepare("SELECT id, user_id, total, created_at FROM orders WHERE id = ?;");
-            $stmt->execute([$id]);
-            $result = $stmt->fetch();
-            send_json(200, $result);
+            $orderResult = null;
 
+            if ($result["is_admin"] === 1) {
+                $stmt = $pdo->prepare("SELECT id, user_id, total, created_at FROM orders WHERE id = ?;");
+                $stmt->execute([$id]);
+                $result = $stmt->fetch();
+                if (!$result) {
+                    send_error(404, 'NOT_FOUND');
+                    break;
+                }
+                $orderResult = $result;
+            } else {
+                // send the data if user owns the order
+                $stmt = $pdo->prepare("SELECT id, user_id, total, created_at FROM orders WHERE id = ? AND user_id = ?;");
+                $stmt->execute([$id, $user_id]);
+                $result = $stmt->fetch();
+                if (!$result) {
+                    send_error(403, 'FORBIDDEN');
+                    break;
+                }
+                $orderResult = $result;
+            }
+            $stmt = $pdo->prepare("SELECT product_id, qty, unit_price FROM order_items WHERE order_id = ?;");
+            $stmt->execute([$id]);
+            $cart_items = $stmt->fetchAll();
+            $orderResult["items"] = $cart_items;
+            send_json(200, $orderResult);
             break;
         }
         $stmt = $pdo->prepare("SELECT id, total, created_at FROM orders WHERE user_id = ?;");
         $stmt->execute([$user_id]);
         $result = $stmt->fetchAll();
-        #send_json(200, $result);
+        send_json(200, ["data" => $result]);
         break;
 }
