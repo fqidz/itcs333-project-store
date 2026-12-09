@@ -1,4 +1,8 @@
 <?php
-# TODO: redirect to auth page or home page if already logged in
-header("Location: catalog");
+session_start();
+if (empty($_SESSION["user_id"])) {
+    header("Location: login");
+} else {
+    header("Location: catalog");
+}
 exit;

@@ -18,7 +18,7 @@ function hideBanner() {
 }
 
 // Fetch wrapper that degrades gracefully on 503/network errors.
-async function apiFetch(path, options) {
+export async function apiFetch(path, options) {
   try {
     const res = await fetch(path, options);
     if (res.status === 503) {
@@ -50,7 +50,7 @@ function escapeHtml(s) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  loadProducts();
+  // loadProducts();
 
   // mucss highlight current page in navbar
   const navbarMenu = document.getElementById("navbar-menu");

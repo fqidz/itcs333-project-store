@@ -8,17 +8,18 @@ require __DIR__ . "/../navbar.php";
     <section id="app">
       <div class="container">
         <h2>Login</h2>
-        <form>
+        <form id="login" action="" method="post">
           <label> Username
             <input type="text" name="username" placeholder="e.g. AzureDiamond">
           </label>
           <label> Password
             <input type="text" name="password" placeholder="e.g. hunter2">
           </label>
+          <p>Not yet a user? <a href="../register">Register</a></p>
           <button type="submit">Login</button>
         </form>
       </div>
     </section>
   </main>
-  <script src="../app.js"></script>
+  <script type="module" src="script.js"></script>
 <?php require __DIR__ . "/../footer.php"; ?>
