@@ -62,18 +62,18 @@ switch (http_method()) {
         $decrementStmt = $pdo->prepare("UPDATE products SET stock = stock - ? WHERE id = ?;");
         $orderItemStmt = $pdo->prepare("INSERT INTO order_items (id, order_id, product_id, qty, unit_price) VALUES
             ((SELECT MAX(id) + 1 FROM order_items), ?, ?, ?, ?);");
-        foreach ($cart_items as $item) {
+        foreach ($cart_items as &$item) {
             $product_id = $item["product_id"];
             $qty = $item["qty"];
             $unit_price = $item["unit_price"];
 
             $decrementStmt->execute([$qty, $product_id]);
             $orderItemStmt->execute([$currentOrderId, $product_id, $qty, $unit_price]);
+            unset($item["stock"]);
         }
         $stmt = $pdo->prepare("DELETE FROM cart_items WHERE user_id = ?;");
         $stmt->execute([$user_id]);
 
-        unset($cart_items["stock"]);
         $order = [
             "id" => $currentOrderId,
             "user_id" => $user_id,
