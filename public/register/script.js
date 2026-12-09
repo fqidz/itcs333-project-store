@@ -24,8 +24,7 @@ registerForm.addEventListener("submit", async e => {
         window.location.assign(new URL('../login', window.location.href).href);
         break;
       case 409:
-        const usernameInput = document.getElementById("username");
-        usernameInput.ariaInvalid = "true";
+        inputs["username"].ariaInvalid = "true";
         break;
       case 422:
         for (const id in body.fields) {

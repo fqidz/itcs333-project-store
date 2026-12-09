@@ -10,13 +10,14 @@ require __DIR__ . "/../navbar.php";
         <h2>Login</h2>
         <form id="login" action="" method="post">
           <label> Username
-            <input type="text" name="username" placeholder="e.g. AzureDiamond">
+            <input type="text" id="username" name="username" placeholder="e.g. AzureDiamond">
           </label>
           <label> Password
-            <input type="text" name="password" placeholder="e.g. hunter2">
+            <input type="text" id="password" name="password" placeholder="e.g. hunter2">
           </label>
           <p>Not yet a user? <a href="../register">Register</a></p>
-          <button type="submit">Login</button>
+          <strong><p id="error-msg" class="c-error"></p></strong>
+          <button type="submit">Register</button>
         </form>
       </div>
     </section>
