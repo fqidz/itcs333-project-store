@@ -7,10 +7,10 @@ require __DIR__ . "/../navbar.php";
     <div id="error-banner" class="error-banner" role="alert"></div>
     <section id="app">
       <div class="container" >
-        <h2>Products</h2>
+        <h2>Catalog</h2>
 
-        <div class="container card-border">
-          <h3>Categories</h3>
+        <div class="container card-border" style="display: flex; flex-direction: row; gap: 1em;">
+          <p style="margin-bottom: 0;">Category Filters:</p>
           <div id="category-filters" style="display: flex; flex-direction: row; gap: 1em"></div>
         </div>
 

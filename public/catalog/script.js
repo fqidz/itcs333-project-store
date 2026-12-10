@@ -1,11 +1,16 @@
 import { apiFetch, escapeHtml, addToast, addLoginToast } from "../app.js";
 
+let categories = new Map();
 apiFetch('/api/catalog/products')
   .then(async r => await r.json())
   .then(async body => {
     const categoryFiltersDiv = document.getElementById("category-filters");
     const categoriesRes = await apiFetch('/api/catalog/categories');
     const categoriesData = (await categoriesRes.json()).data;
+    categoriesData.forEach(c => {
+      categories.set(c.id, c.name);
+    });
+
     categoryFiltersDiv.innerHTML = categoriesData.map(category => `
       <label>
         <input type="checkbox" value="${category.id}" checked>
@@ -67,7 +72,11 @@ function addProducts(list, data, categoriesEnabled) {
 
   list.innerHTML = filteredData.map((p) =>
     `<article>
-      <header><strong>${escapeHtml(p.name)}</strong></header>
+      <header>
+        <strong>${escapeHtml(p.name)}</strong>
+        <p style="color: var(--mu-muted-color); margin-bottom: 0;">${categories.get(p.category_id)}</p>
+      </header>
+
       <p>$${Number(p.price).toFixed(2)}</p>
       <p>Stock: ${Number(p.stock)}</p>
       <footer>
