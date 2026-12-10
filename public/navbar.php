@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!-- TODO: do something different with "Login" entry when user is already logged in -->
 <header class="bg-primary">
   <nav id="nav" class="container">
@@ -8,7 +11,17 @@
       <li><a href="../catalog">Catalog</a></li>
       <li><a href="../cart">Cart</a></li>
       <li><a href="../orders">Orders</a></li>
-      <li><a href="../login">Login</a></li>
+      <details class="dropdown">
+        <summary>Account</summary>
+        <ul>
+          <?php if (isset($_SESSION["user_id"])) : ?>
+            <li><a href="../login?logout=1">Logout</a></li>
+          <?php else : ?>
+            <li><a href="../login">Login</a></li>
+            <li><a href="../register">Register</a></li>
+          <?php endif; ?>
+        </ul>
+      </details>
     </ul>
   </nav>
 </header>

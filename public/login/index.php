@@ -1,7 +1,14 @@
 <?php
 $pageTitle = "Login | Campus Marketplace";
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 require __DIR__ . "/../header.php";
 require __DIR__ . "/../navbar.php";
+if (isset($_SESSION["user_id"]) && !isset($_GET["logout"])) {
+    header("Location: ../catalog");
+    exit;
+}
 ?>
   <main>
     <div id="error-banner" class="error-banner" role="alert"></div>
@@ -17,7 +24,7 @@ require __DIR__ . "/../navbar.php";
           </label>
           <p>Not yet a user? <a href="../register">Register</a></p>
           <strong><p id="error-msg" class="c-error"></p></strong>
-          <button type="submit">Register</button>
+          <button type="submit">Login</button>
         </form>
       </div>
     </section>

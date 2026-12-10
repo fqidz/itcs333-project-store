@@ -21,5 +21,5 @@ require __DIR__ . "/../navbar.php";
       </div>
     </section>
   </main>
-  <script src="../app.js"></script>
+  <script module src="../app.js"></script>
 <?php require __DIR__ . "/../footer.php"; ?>
