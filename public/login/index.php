@@ -20,7 +20,7 @@ if (isset($_SESSION["user_id"]) && !isset($_GET["logout"])) {
             <input type="text" id="username" name="username" placeholder="e.g. AzureDiamond">
           </label>
           <label> Password
-            <input type="text" id="password" name="password" placeholder="e.g. hunter2">
+            <input type="password" id="password" name="password" placeholder="e.g. hunter2">
           </label>
           <p>Not yet a user? <a href="../register">Register</a></p>
           <strong><p id="error-msg" class="c-error"></p></strong>

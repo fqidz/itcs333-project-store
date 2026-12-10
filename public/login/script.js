@@ -6,6 +6,7 @@ const params = new URLSearchParams(window.location.search);
 if (params.get("logout") === "1") {
   apiFetch("/api/auth/logout", { method: "POST" }).then(_r => {
     window.history.replaceState(null, '', window.location.pathname);
+    window.location.reload();
   });
 }
 

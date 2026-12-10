@@ -11,17 +11,19 @@ session_start();
       <li><a href="../catalog">Catalog</a></li>
       <li><a href="../cart">Cart</a></li>
       <li><a href="../orders">Orders</a></li>
-      <details class="dropdown">
-        <summary>Account</summary>
-        <ul>
-          <?php if (isset($_SESSION["user_id"])) : ?>
-            <li><a href="../login?logout=1">Logout</a></li>
-          <?php else : ?>
-            <li><a href="../login">Login</a></li>
-            <li><a href="../register">Register</a></li>
-          <?php endif; ?>
-        </ul>
-      </details>
+      <li>
+        <details class="dropdown">
+          <summary><?= isset($_SESSION["username"]) ? $_SESSION["username"] : "Account" ?></summary>
+          <ul>
+            <?php if (isset($_SESSION["user_id"])) : ?>
+              <li><a href="../login?logout=1">Logout</a></li>
+            <?php else : ?>
+              <li><a href="../login">Login</a></li>
+              <li><a href="../register">Register</a></li>
+            <?php endif; ?>
+          </ul>
+        </details>
+      </li>
     </ul>
   </nav>
 </header>
