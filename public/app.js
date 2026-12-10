@@ -32,26 +32,24 @@ export async function apiFetch(path, options) {
   }
 }
 
-async function loadProducts() {
-  const res = await apiFetch('/api/catalog/products');
-  if (!res) return;
-  const body = await res.json();
-  const list = document.getElementById('product-list');
-  if (!list || !body.data) return;
-  list.innerHTML = body.data.map((p) =>
-    `<div class="card"><h3>${escapeHtml(p.name)}</h3><p>$${Number(p.price).toFixed(2)}</p></div>`
-  ).join('');
-}
+// async function loadProducts() {
+//   const res = await apiFetch('/api/catalog/products');
+//   if (!res) return;
+//   const body = await res.json();
+//   const list = document.getElementById('product-list');
+//   if (!list || !body.data) return;
+//   list.innerHTML = body.data.map((p) =>
+//     `<div class="card"><h3>${escapeHtml(p.name)}</h3><p>$${Number(p.price).toFixed(2)}</p></div>`
+//   ).join('');
+// }
 
-function escapeHtml(s) {
+export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // loadProducts();
-
   // mucss highlight current page in navbar
   const navbarMenu = document.getElementById("navbar-menu");
   if (navbarMenu !== null) {

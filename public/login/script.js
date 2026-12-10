@@ -14,7 +14,7 @@ loginForm.addEventListener("submit", async e => {
 
   const data = new FormData(loginForm);
   apiFetch(
-    "/api/auth/login/",
+    "/api/auth/login",
     { method: "POST", body: JSON.stringify(Object.fromEntries(data)) }
   ).then(async response => {
     switch (response.status) {
