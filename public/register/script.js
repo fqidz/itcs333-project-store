@@ -14,7 +14,7 @@ registerForm.addEventListener("submit", async e => {
 
   const data = new FormData(registerForm);
   apiFetch(
-    "/api/auth/register/",
+    "/api/auth/register",
     { method: "POST", body: JSON.stringify(Object.fromEntries(data)) }
   ).then(async response => {
     const body = await response.json();
