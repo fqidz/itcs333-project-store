@@ -11,16 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const body = await req.json();
       let cartData = body.data;
 
-      if (cartData.length === 0) {
-        alert.hidden = false
-        tableDiv.hidden = true;
-        return;
-      } else if (req.status === 401) {
+      if (req.status === 401) {
         alert.classList.remove("alert-info");
         alert.classList.add("alert-error");
         alert.innerHTML = `Please <a href="../login">login</a> or <a href="../register">register</a> first.`;
         return;
-      };
+      } else if (cartData.length === 0) {
+        alert.hidden = false
+        tableDiv.hidden = true;
+        return;
+      }
       alert.hidden = true;
       tableDiv.hidden = false;
 

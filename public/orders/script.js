@@ -1,4 +1,4 @@
-import { apiFetch, addToast, addLoginToast, cartItemsToTable } from "../app.js";
+import { apiFetch, cartItemsToTable } from "../app.js";
 
 document.addEventListener('DOMContentLoaded', () => {
   const table = document.getElementById("orders-table");
@@ -10,15 +10,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const body = await req.json();
       let ordersData = body.data;
 
-      if (ordersData.length === 0) {
-        alert.hidden = false;
-        return;
-      } else if (req.status === 401) {
+      if (req.status === 401) {
         alert.classList.remove("alert-info");
         alert.classList.add("alert-error");
         alert.innerHTML = `Please <a href="../login">login</a> or <a href="../register">register</a> first.`;
         return;
-      };
+      } else if (ordersData.length === 0) {
+        alert.hidden = false;
+        return;
+      }
       alert.hidden = true;
       table.hidden = false;
 
