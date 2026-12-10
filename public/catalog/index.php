@@ -8,6 +8,12 @@ require __DIR__ . "/../navbar.php";
     <section id="app">
       <div class="container" >
         <h2>Products</h2>
+
+        <div class="container card-border">
+          <h3>Categories</h3>
+          <div id="category-filters" style="display: flex; flex-direction: row; gap: 1em"></div>
+        </div>
+
         <div id="product-list" class="products container card-list">
         </div>
       </div>
