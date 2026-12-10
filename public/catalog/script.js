@@ -1,4 +1,4 @@
-import { apiFetch, escapeHtml } from "../app.js";
+import { apiFetch, escapeHtml, addToast, addLoginToast } from "../app.js";
 
 apiFetch('/api/catalog/products')
   .then(async r => await r.json())
@@ -38,7 +38,7 @@ apiFetch('/api/catalog/products')
               addToast("success", "Added to cart!", `${json.qty} of ${productName}`);
               break;
             case 401:
-              addToast("error", `Please <a href="../login">login</a> or <a href="../register">register</a> first.`);
+              addLoginToast();
               break;
             case 404:
               addToast("error", `Product not found`);
@@ -53,19 +53,3 @@ apiFetch('/api/catalog/products')
       }
     });
   });
-
-function addToast(type, title, content = "") {
-  const toastArea = document.getElementById("toast-area");
-  const toast = document.createElement("div");
-  toast.classList.add("toast");
-  toast.classList.add("toast-top-center");
-  toast.innerHTML = `
-    <div class="alert alert-${type} alert-dismissible" role="alert">
-      <span class="alert-title">${title}</span>
-      <p>${content}</p>
-      <button class="alert-close" aria-label="Close" onclick="this.closest('.toast').remove()">&times;</button>
-    </div>
-  `
-  toastArea.appendChild(toast);
-  setTimeout(() => { toast.remove() }, 3000)
-}

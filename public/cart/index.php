@@ -16,9 +16,11 @@ require __DIR__ . "/../navbar.php";
           </tbody>
         </table>
         <p style="margin-left: auto; margin-right: 0;"><strong>Total:</strong> <span id="total-value"></span></p>
-        <button>Order</button>
+        <button id="order-btn">Order</button>
       </div>
     </section>
   </main>
+  <div id="toast-area">
+  </div>
   <script type="module" src="script.js"></script>
 <?php require __DIR__ . "/../footer.php"; ?>

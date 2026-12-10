@@ -49,6 +49,26 @@ export function escapeHtml(s) {
   }[c]));
 }
 
+export function addLoginToast() {
+  addToast("error", `Please <a href="../login">login</a> or <a href="../register">register</a> first.`);
+}
+
+export function addToast(type, title, content = "") {
+  const toastArea = document.getElementById("toast-area");
+  const toast = document.createElement("div");
+  toast.classList.add("toast");
+  toast.classList.add("toast-top-center");
+  toast.innerHTML = `
+    <div class="alert alert-${type} alert-dismissible" role="alert">
+      <span class="alert-title">${title}</span>
+      <p>${content}</p>
+      <button class="alert-close" aria-label="Close" onclick="this.closest('.toast').remove()">&times;</button>
+    </div>
+  `
+  toastArea.appendChild(toast);
+  setTimeout(() => { toast.remove() }, 3000)
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // mucss highlight current page in navbar
   const navbarMenu = document.getElementById("navbar-menu");
