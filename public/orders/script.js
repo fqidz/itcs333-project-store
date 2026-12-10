@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const button = document.createElement("button");
         button.classList.add("btn-success");
         button.classList.add("btn-outline");
+        button.classList.add("btn-sm");
         button.dataset.orderId = row[0];
         button.innerText = "View";
         cell2.appendChild(button);
@@ -51,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           const orderNumber = document.getElementById("order-number");
           orderNumber.innerText = body.id;
+          orderNumber.closest("div").hidden = false;
 
           orderViewTable.querySelector("tbody").innerHTML = "";
           cartItemsToTable(orderViewTable, items, productNames, "orders");

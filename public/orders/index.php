@@ -16,7 +16,7 @@ require __DIR__ . "/../navbar.php";
           </tbody>
         </table>
 
-        <div>
+        <div hidden>
           <h2>Order #<span id="order-number">1</span></h2>
           <table id="order-view" class="table-compact">
             <thead>
