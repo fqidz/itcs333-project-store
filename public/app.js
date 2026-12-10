@@ -69,6 +69,34 @@ export function addToast(type, title, content = "") {
   setTimeout(() => { toast.remove() }, 3000)
 }
 
+export async function cartItemsToTable(table, cartItems, productNames) {
+  const rowsData = await Promise.all(cartItems.map(async o => {
+    const productName = await productNames.getOrInsertComputed(String(o.product_id), async product_id => {
+      const req = await apiFetch(`/api/catalog/products/${product_id}`);
+      const json = await req.json();
+      return json.name;
+    })
+
+    const data = [
+      o.id,
+      productName,
+      o.qty,
+      "$" + String(o.unit_price.toFixed(2)),
+      "$" + String(o.subtotal.toFixed(2))
+    ];
+    return data;
+  }));
+
+  const tbody = table.querySelector("tbody");
+  for (const row of rowsData) {
+    const tr = tbody.insertRow()
+    for (const c of row) {
+      const cell = tr.insertCell();
+      cell.textContent = String(c);
+    }
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // mucss highlight current page in navbar
   const navbarMenu = document.getElementById("navbar-menu");
