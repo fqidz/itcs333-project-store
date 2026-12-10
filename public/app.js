@@ -101,9 +101,40 @@ export async function cartItemsToTable(table, cartItems, productNames, page="car
   const tbody = table.querySelector("tbody");
   for (const row of rowsData) {
     const tr = tbody.insertRow()
-    for (const c of row) {
+    for (const [i, c] of row.entries()) {
       const cell = tr.insertCell();
-      cell.textContent = String(c);
+      if (page === "cart" && i === 2) {
+        cell.innerHTML = `
+          <input type="number" data-cart-id="${row[0]}" value="${String(c)}" class="input-sm" style="max-width: 70px; margin: 0">
+        `;
+      } else {
+        cell.textContent = String(c);
+      }
+    }
+    if (page === "cart") {
+      const cell = tr.insertCell();
+      const button = document.createElement("button");
+      button.classList.add("btn-outline");
+      button.classList.add("btn-sm");
+      button.dataset.orderId = row[0];
+
+      const updateBtn = button.cloneNode();
+      updateBtn.classList.add("btn-contrast");
+      updateBtn.classList.add("update-btn");
+      updateBtn.innerText = "Update Qty";
+
+      const deleteBtn = button.cloneNode();
+      deleteBtn.classList.add("btn-error");
+      deleteBtn.classList.add("delete-btn");
+      deleteBtn.innerText = "Delete";
+
+      const div = document.createElement("div");
+      div.style.display = "flex";
+      div.style.gap = "0.5em";
+      div.appendChild(updateBtn);
+      div.appendChild(deleteBtn);
+
+      cell.appendChild(div);
     }
   }
 }

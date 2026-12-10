@@ -10,7 +10,7 @@ require __DIR__ . "/../navbar.php";
         <h2>Cart</h2>
         <table id="cart-table" class="table-compact">
           <thead>
-            <tr><th>ID</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr>
+            <tr><th>ID</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th><th>Action</th></tr>
           </thead>
           <tbody>
           </tbody>
