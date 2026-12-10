@@ -9,6 +9,7 @@ apiFetch('/api/catalog/products')
       `<article>
         <header><strong>${escapeHtml(p.name)}</strong></header>
         <p>$${Number(p.price).toFixed(2)}</p>
+        <p>Stock: ${Number(p.stock)}</p>
         <footer>
           <form style="display: flex; flex-direction: row; gap: 1em;">
             <input name="product_id" value="${Number(p.id)}" hidden>
