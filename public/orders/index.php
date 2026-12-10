@@ -7,17 +7,23 @@ require __DIR__ . "/../navbar.php";
     <div id="error-banner" class="error-banner" role="alert"></div>
     <section id="app">
       <div class="container">
-        <h2>Orders</h2>
-        <table id="orders-table" class="table-compact">
-          <thead>
-            <tr><th>ID</th><th>Total</th><th>Created at</th><th>Action</th></tr>
-          </thead>
-          <tbody>
-          </tbody>
-        </table>
+        <div class="card-border">
+          <h2>Orders</h2>
+          <div id="alert" class="alert alert-info" role="alert">
+            <p>You have no orders. Go to your <a href="../cart">cart</a> to make an order.</p>
+          </div>
 
-        <div hidden>
-          <h2>Order ID#<span id="order-number">1</span></h2>
+          <table id="orders-table" class="table-compact" hidden>
+            <thead>
+              <tr><th>ID</th><th>Total</th><th>Created at</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="container card-border" hidden>
+          <h3>Order ID#<span id="order-number">1</span></h3>
           <table id="order-view" class="table-compact">
             <thead>
               <tr><th>Product</th><th>Qty</th><th>Unit Price</th>

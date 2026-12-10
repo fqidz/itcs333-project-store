@@ -4,6 +4,13 @@ div.card-list {
   gap: 1em;
 }
 
+.card-border {
+  border: 1px solid var(--mu-muted-border-color);
+  padding: 0.5em;
+  border-radius: 8px;
+  margin-bottom: 1em;
+}
+
 @media (min-width: 639px) {
   nav > .navbar-menu > li > a:hover {
     color: var(--mu-primary-hover);

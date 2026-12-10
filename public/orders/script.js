@@ -2,18 +2,27 @@ import { apiFetch, addToast, addLoginToast, cartItemsToTable } from "../app.js";
 
 document.addEventListener('DOMContentLoaded', () => {
   const table = document.getElementById("orders-table");
+  const alert = document.getElementById("alert");
   // let productNames = new Map();
   apiFetch('/api/orders')
     .then(async req => {
+
       const body = await req.json();
       let ordersData = body.data;
-      const rowsData = await Promise.all(ordersData.map(async o => {
-        // const productName = await productNames.getOrInsertComputed(String(o.product_id), async product_id => {
-        //   const req = await apiFetch(`/api/catalog/products/${product_id}`);
-        //   const json = await req.json();
-        //   return json.name;
-        // })
 
+      if (ordersData.length === 0) {
+        alert.hidden = false;
+        return;
+      } else if (req.status === 401) {
+        alert.classList.remove("alert-info");
+        alert.classList.add("alert-error");
+        alert.innerHTML = `Please <a href="../login">login</a> or <a href="../register">register</a> first.`;
+        return;
+      };
+      alert.hidden = true;
+      table.hidden = false;
+
+      const rowsData = await Promise.all(ordersData.map(async o => {
         const data = [
           o.id,
           "$" + o.total.toFixed(2),

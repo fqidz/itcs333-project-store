@@ -4,11 +4,26 @@ const productNames = new Map();
 
 document.addEventListener('DOMContentLoaded', () => {
   const table = document.getElementById("cart-table");
+  const tableDiv = document.getElementById("table-container");
+  const alert = document.getElementById("alert");
   apiFetch('/api/cart')
     .then(async req => {
       const body = await req.json();
       let cartData = body.data;
-      console.log(cartData);
+
+      if (cartData.length === 0) {
+        alert.hidden = false
+        tableDiv.hidden = true;
+        return;
+      } else if (req.status === 401) {
+        alert.classList.remove("alert-info");
+        alert.classList.add("alert-error");
+        alert.innerHTML = `Please <a href="../login">login</a> or <a href="../register">register</a> first.`;
+        return;
+      };
+      alert.hidden = true;
+      tableDiv.hidden = false;
+
       await cartItemsToTable(table, cartData, productNames);
       const totalElem = document.getElementById("total-value");
       totalElem.textContent = "$" + String(body.total.toFixed(2));
