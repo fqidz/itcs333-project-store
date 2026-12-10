@@ -17,10 +17,10 @@ require __DIR__ . "/../navbar.php";
         </table>
 
         <div hidden>
-          <h2>Order #<span id="order-number">1</span></h2>
+          <h2>Order ID#<span id="order-number">1</span></h2>
           <table id="order-view" class="table-compact">
             <thead>
-              <tr><th>ID</th><th>Product</th><th>Qty</th>
+              <tr><th>Product</th><th>Qty</th><th>Unit Price</th>
             </thead>
             <tbody>
             </tbody>

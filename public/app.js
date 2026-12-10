@@ -89,8 +89,9 @@ export async function cartItemsToTable(table, cartItems, productNames, page="car
         ];
         return data;
       case "orders":
+        console.log(o);
         data = [
-          o.product_id,
+          productName,
           o.qty,
           "$" + String(o.unit_price.toFixed(2)),
         ];

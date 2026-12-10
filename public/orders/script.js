@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = [
           o.id,
           "$" + o.total.toFixed(2),
-          o.created_at,
+          new Date(o.created_at).toLocaleString(),
         ];
         return data;
       }));
