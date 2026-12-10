@@ -8,7 +8,7 @@ require __DIR__ . "/../navbar.php";
     <section id="app">
       <div class="container" >
         <h2>Products</h2>
-        <div id="product-list" class="products container">
+        <div id="product-list" class="products container card-list">
         </div>
       </div>
     </section>

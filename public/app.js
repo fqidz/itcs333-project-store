@@ -69,7 +69,7 @@ export function addToast(type, title, content = "") {
   setTimeout(() => { toast.remove() }, 3000)
 }
 
-export async function cartItemsToTable(table, cartItems, productNames) {
+export async function cartItemsToTable(table, cartItems, productNames, page="cart") {
   const rowsData = await Promise.all(cartItems.map(async o => {
     const productName = await productNames.getOrInsertComputed(String(o.product_id), async product_id => {
       const req = await apiFetch(`/api/catalog/products/${product_id}`);
@@ -77,14 +77,25 @@ export async function cartItemsToTable(table, cartItems, productNames) {
       return json.name;
     })
 
-    const data = [
-      o.id,
-      productName,
-      o.qty,
-      "$" + String(o.unit_price.toFixed(2)),
-      "$" + String(o.subtotal.toFixed(2))
-    ];
-    return data;
+    let data = []
+    switch (page) {
+      case "cart":
+        data = [
+          o.id,
+          productName,
+          o.qty,
+          "$" + String(o.unit_price.toFixed(2)),
+          "$" + String(o.subtotal.toFixed(2))
+        ];
+        return data;
+      case "orders":
+        data = [
+          o.product_id,
+          o.qty,
+          "$" + String(o.unit_price.toFixed(2)),
+        ];
+        return data;
+    }
   }));
 
   const tbody = table.querySelector("tbody");

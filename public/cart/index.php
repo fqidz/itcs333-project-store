@@ -15,7 +15,7 @@ require __DIR__ . "/../navbar.php";
           <tbody>
           </tbody>
         </table>
-        <p style="margin-left: auto; margin-right: 0;"><strong>Total:</strong> <span id="total-value"></span></p>
+        <p><strong>Total:</strong> <span id="total-value"></span></p>
         <button id="order-btn">Order</button>
       </div>
     </section>

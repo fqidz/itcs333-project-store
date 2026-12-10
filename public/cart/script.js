@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .then(async req => {
       const body = await req.json();
       let cartData = body.data;
+      console.log(cartData);
       await cartItemsToTable(table, cartData, productNames);
       const totalElem = document.getElementById("total-value");
       totalElem.textContent = "$" + String(body.total.toFixed(2));
