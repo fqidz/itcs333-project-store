@@ -53,6 +53,9 @@ switch (http_method()) {
         $pdo->beginTransaction();
 
         $currentOrderId = intval($pdo->query("SELECT MAX(id) + 1 as curr_id FROM orders;")->fetch()["curr_id"]);
+        if ($currentOrderId === 0) {
+            $currentOrderId = 1;
+        }
         $createdAt = gmdate('Y-m-d\TH:i:s\Z');
         $stmt = $pdo->prepare("INSERT INTO orders (id, user_id, total, created_at) VALUES
             (?, ?, ?, ?);");
